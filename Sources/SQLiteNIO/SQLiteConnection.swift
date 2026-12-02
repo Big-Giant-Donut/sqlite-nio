@@ -33,7 +33,11 @@ import Logging
 ///    values of this type between isolation regions safe".
 final class SQLiteConnectionHandle: @unchecked Sendable {
     var raw: OpaquePointer?
-    
+
+    /// Orders `close()` against ``SQLiteConnection/interrupt()``, the one entry point that touches the
+    /// handle from a thread other than the pool thread running the connection's statements.
+    let closeLock = NIOLock()
+
     init(_ raw: OpaquePointer?) {
         self.raw = raw
     }
@@ -307,8 +311,10 @@ public final class SQLiteConnection: SQLiteDatabase, Sendable {
     public func close() -> EventLoopFuture<Void> {
         self.threadPool.runIfActive(eventLoop: self.eventLoop) {
             self.clearAllHooks()
-            sqlite_nio_sqlite3_close(self.handle.raw)
-            self.handle.raw = nil
+            self.handle.closeLock.withLock {
+                sqlite_nio_sqlite3_close(self.handle.raw)
+                self.handle.raw = nil
+            }
         }
     }
     
@@ -416,8 +422,10 @@ extension SQLiteConnection {
     public func close() async throws {
         try await self.threadPool.runIfActive {
             self.clearAllHooks()
-            sqlite_nio_sqlite3_close(self.handle.raw)
-            self.handle.raw = nil
+            self.handle.closeLock.withLock {
+                sqlite_nio_sqlite3_close(self.handle.raw)
+                self.handle.raw = nil
+            }
         }
     }
 
