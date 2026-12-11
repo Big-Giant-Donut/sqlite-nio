@@ -4030,7 +4030,7 @@ SQLITE_API int sqlite3_trace_v2(
 ** invoked directly from [sqlite_nio_sqlite3_prepare()] while analyzing and generating
 ** code for complex queries.
 */
-SQLITE_API void sqlite3_progress_handler(sqlite3*, int, int(*)(void*), void*);
+SQLITE_API void sqlite_nio_sqlite3_progress_handler(sqlite3*, int, int(*)(void*), void*);
 
 /*
 ** CAPI3REF: Opening A New Database Connection
@@ -142719,7 +142719,7 @@ typedef int (*sqlite3_loadext_entry)(
 #define sqlite_nio_sqlite3_prepare_v2             sqlite3_api->prepare_v2
 #define sqlite_nio_sqlite3_prepare16_v2           sqlite3_api->prepare16_v2
 #define sqlite3_profile                sqlite3_api->profile
-#define sqlite3_progress_handler       sqlite3_api->progress_handler
+#define sqlite_nio_sqlite3_progress_handler       sqlite3_api->progress_handler
 #define sqlite_nio_sqlite3_realloc                sqlite3_api->realloc
 #define sqlite_nio_sqlite3_reset                  sqlite3_api->reset
 #define sqlite_nio_sqlite3_result_blob            sqlite3_api->result_blob
@@ -143033,7 +143033,7 @@ typedef int (*sqlite3_loadext_entry)(
 #endif
 
 #ifdef SQLITE_OMIT_PROGRESS_CALLBACK
-# define sqlite3_progress_handler 0
+# define sqlite_nio_sqlite3_progress_handler 0
 #endif
 
 #ifdef SQLITE_OMIT_VIRTUALTABLE
@@ -143172,7 +143172,7 @@ static const sqlite3_api_routines sqlite3Apis = {
   sqlite_nio_sqlite3_prepare,
   sqlite_nio_sqlite3_prepare16,
   sqlite3_profile,
-  sqlite3_progress_handler,
+  sqlite_nio_sqlite3_progress_handler,
   sqlite_nio_sqlite3_realloc,
   sqlite_nio_sqlite3_reset,
   sqlite_nio_sqlite3_result_blob,
@@ -188921,7 +188921,7 @@ SQLITE_API int sqlite_nio_sqlite3_busy_handler(
 ** given callback function with the given argument. The progress callback will
 ** be invoked every nOps opcodes.
 */
-SQLITE_API void sqlite3_progress_handler(
+SQLITE_API void sqlite_nio_sqlite3_progress_handler(
   sqlite3 *db,
   int nOps,
   int (*xProgress)(void*),

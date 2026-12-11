@@ -87,7 +87,6 @@ var sqliteCSettings: [CSetting] { [
     .define("SQLITE_OMIT_DESERIALIZE"),
     .define("SQLITE_OMIT_GET_TABLE"),
     .define("SQLITE_OMIT_LOAD_EXTENSION"),
-    .define("SQLITE_OMIT_PROGRESS_CALLBACK"),
     .define("SQLITE_OMIT_SHARED_CACHE"),
     .define("SQLITE_OMIT_TCL_VARIABLE"),
     .define("SQLITE_OMIT_TRACE"),
